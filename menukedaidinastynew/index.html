@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedai Dinasty - Pemesanan Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>Kedai Dinasty</header>
+
+  <div class="container">
+    <h2>Pemesanan Menu</h2>
+
+    <label for="meja">Nomor Meja:</label>
+    <input type="number" id="meja" placeholder="Masukkan nomor meja..." required>
+
+    <h3>Pilih Menu:</h3>
+
+    <div class="menu-list">
+      <div class="menu-card">
+        <img src="https://takestwoeggs.com/wp-content/uploads/2025/03/Overhead-plate-Nasi-Goreng-Indonesian-Fried-Rice.jpg" alt="Nasi Goreng">
+        <label>
+          <input type="checkbox" class="menu-item" data-harga="25000" data-waktu="10">
+          Nasi Goreng Spesial (Rp 25.000) - 10 menit
+        </label>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://fibercreme.com/wp-content/uploads/2025/05/perbedaan-bakmi-dan-mie-ayam_1.webp" alt="Mie Ayam">
+        <label>
+          <input type="checkbox" class="menu-item" data-harga="20000" data-waktu="8">
+          Mie Ayam (Rp 20.000) - 8 menit
+        </label>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://img.lovepik.com/photo/60226/3064.jpg_wh860.jpg" alt="Es Teh Manis">
+        <label>
+          <input type="checkbox" class="menu-item" data-harga="15000" data-waktu="5">
+          Es Teh Manis (Rp 15.000) - 5 menit
+        </label>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://cdn.rri.co.id/berita/Sintang/o/1748540345251-t/epflbie5452jx8u.jpeg" alt="Jus Alpukat">
+        <label>
+          <input type="checkbox" class="menu-item" data-harga="18000" data-waktu="6">
+          Jus Alpukat (Rp 18.000) - 6 menit
+        </label>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWJVCkZombVMJfgVWc3j1-etKEQusYjQYPAg&s" alt="Ayam Geprek">
+        <label>
+          <input type="checkbox" class="menu-item" data-harga="22000" data-waktu="7">
+          Ayam Geprek (Rp 22.000) - 7 menit
+        </label>
+      </div>
+    </div>
+
+    <button onclick="prosesPesanan()">Pesan Sekarang</button>
+
+    <div id="notifikasi" class="notifikasi"></div>
+  </div>
+
+  <script>
+    function prosesPesanan() {
+      const meja = document.getElementById('meja').value;
+      const items = document.querySelectorAll('.menu-item:checked');
+      const notifikasi = document.getElementById('notifikasi');
+
+      if (!meja) {
+        notifikasi.innerHTML = `<p class="warning">⚠️ Mohon masukkan nomor meja terlebih dahulu!</p>`;
+        return;
+      }
+
+      if (items.length === 0) {
+        notifikasi.innerHTML = `<p class="warning"> ⚠️ Silakan pilih minimal satu menu!</p>`;
+        return;
+      }
+
+      let totalHarga = 0;
+      let totalWaktu = 0;
+      let daftarMenu = [];
+
+      items.forEach(item => {
+        const namaMenu = item.parentElement.textContent.trim();
+        const harga = parseInt(item.getAttribute('data-harga'));
+        const waktu = parseInt(item.getAttribute('data-waktu'));
+
+        totalHarga += harga;
+        totalWaktu += waktu;
+        daftarMenu.push(namaMenu.split('(')[0].trim());
+      });
+
+      notifikasi.innerHTML = `
+        <p class="success">
+          ✅ Pesanan untuk <b>Meja ${meja}</b> berhasil dibuat!<br><br>
+          <b>Menu Dipesan:</b><br> ${daftarMenu.join(', ')} <br><br>
+          💰 <b>Total Harga:</b> Rp ${totalHarga.toLocaleString("id-ID")}<br>
+          ⏱️ <b>Estimasi Waktu:</b> ${totalWaktu} menit<br><br>
+          🧾 Silakan segera melakukan pembayaran di <b>kasir</b> untuk memproses pesanan Anda.<br><br>
+          Terima kasih telah memesan di <b>Kedai Dinasty!</b> 🍜
+        </p>
+      `;
+    }
+  </script>
+</body>
+</html>
